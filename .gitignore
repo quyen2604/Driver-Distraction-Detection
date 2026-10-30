@@ -218,3 +218,17 @@ __marimo__/
 
 # Streamlit
 .streamlit/secrets.toml
+# Data & artifacts
+data/raw/
+data/interim/
+data/processed/
+*.pt
+*.pth
+*.ckpt
+*.npy
+*.npz
+*.pkl
+*.zip
+# Giữ lại các file nhỏ cần thiết
+!data/README.md
+!data/splits/
