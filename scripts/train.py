@@ -28,6 +28,7 @@ def main():  # hàm chính chứa toàn bộ quy trình train
     p.add_argument("--lr", type=float, default=1e-4)      # fine-tune cần lr nhỏ để không phá trọng số pretrained
     p.add_argument("--val_ratio", type=float, default=0.15)  # tỉ lệ tách làm validation
     p.add_argument("--seed", type=int, default=42)        # cố định ngẫu nhiên để chạy lại ra cùng kết quả
+    p.add_argument("--test_dir", default=None)  # tùy chọn: chỉ để THEO DÕI Test mỗi epoch, không dùng chọn mô hình
     a = p.parse_args()  # đọc tham số
 
     random.seed(a.seed); np.random.seed(a.seed); torch.manual_seed(a.seed)  # cố định seed cho cả 3 thư viện
@@ -52,7 +53,11 @@ def main():  # hàm chính chứa toàn bộ quy trình train
     val_loader = DataLoader(Subset(ds_val, perm[:n_val]), batch_size=a.batch_size, num_workers=2)  # 15% làm validation
     classes = ds_train.classes  # ["C0", ..., "C9"]
     print("Các lớp:", classes, "| train:", len(perm) - n_val, "| val:", n_val)  # in để kiểm tra
-
+    test_loader = None  # mặc định không đo Test
+    if a.test_dir:  # có truyền --test_dir mới đo
+        ds_test = datasets.ImageFolder(a.test_dir, transform=val_tf)  # Test không augment, cùng chuẩn hóa với val
+        assert ds_test.classes == classes, "Thứ tự lớp ở test khác train!"  # kiểm tra khớp lớp
+        test_loader = DataLoader(ds_test, batch_size=a.batch_size, num_workers=2)  # không shuffle
     model = build_model(len(classes)).to(device)  # tạo mô hình rồi chuyển lên GPU
     criterion = nn.CrossEntropyLoss()  # hàm loss chuẩn cho phân loại nhiều lớp
     optimizer = torch.optim.AdamW(model.parameters(), lr=a.lr, weight_decay=1e-4)  # bộ cập nhật trọng số
@@ -77,9 +82,14 @@ def main():  # hàm chính chứa toàn bộ quy trình train
     for ep in range(1, a.epochs + 1):  # lặp từng epoch
         tl, ta = run(train_loader, True)   # học 1 epoch
         vl, va = run(val_loader, False)    # đo validation
+        te_l, te_a = run(test_loader, False) if test_loader else (None, None)  # chỉ ĐO, không học
         scheduler.step()  # giảm learning rate theo lịch
-        print(f"Epoch {ep:02d}/{a.epochs} | train loss {tl:.4f} acc {ta:.4f} | val loss {vl:.4f} acc {va:.4f}")  # in kết quả
-        history.append(dict(epoch=ep, train_loss=tl, train_acc=ta, val_loss=vl, val_acc=va))  # lưu lịch sử
+        msg = f"Epoch {ep:02d}/{a.epochs} | train loss {tl:.4f} acc {ta:.4f} | val loss {vl:.4f} acc {va:.4f}"
+        if test_loader:
+            msg += f" | TEST loss {te_l:.4f} acc {te_a:.4f}"
+        print(msg)
+        history.append(dict(epoch=ep, train_loss=tl, train_acc=ta, val_loss=vl, val_acc=va,
+                            test_loss=te_l, test_acc=te_a))
         if va > best:  # epoch này val tốt nhất từ trước đến giờ
             best = va  # ghi nhận kỷ lục
             torch.save({"model": model.state_dict(), "classes": classes}, out / "best.pth")  # lưu trọng số + tên lớp
