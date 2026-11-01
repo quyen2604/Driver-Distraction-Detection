@@ -28,7 +28,7 @@ def process(src_dir, dst_dir, size):  # hàm: xử lý toàn bộ ảnh của 1 
         if cls is None:  # nếu không xác định được lớp
             skipped += 1  # ghi nhận 1 ảnh bị bỏ
             continue  # sang ảnh kế tiếp
-        tag = hashlib.md5(str(rel).encode()).hexdigest()[:8]  # mã 8 ký tự theo đường dẫn; 2 camera có thể trùng tên ảnh, thiếu mã này sẽ ghi đè nhau
+        tag = hashlib.md5(str(f).encode()).hexdigest()[:8]  # mã theo đường dẫn ĐẦY ĐỦ (có Camera 1/2) nên không trùng giữa 2 camera        out = dst_dir / cls  # thư mục đích của lớp, vd: processed/train/C3
         out = dst_dir / cls  # thư mục đích của lớp, vd: processed/train/C3
         out.mkdir(parents=True, exist_ok=True)  # tạo thư mục nếu chưa có (đã có thì không báo lỗi)
         with Image.open(f) as im:  # mở ảnh, dùng "with" để tự đóng file, đỡ tốn RAM
