@@ -1,0 +1,10 @@
+{
+  "total_images": 14478,
+  "corrupted_images": [],
+  "valid_images": 14478,
+  "non_rgb_images": 0,
+  "unique_sizes": 2,
+  "exact_duplicate_imgs": 2,
+  "near_dup_pairs": 0,
+  "near_dup_leakage": 0
+}

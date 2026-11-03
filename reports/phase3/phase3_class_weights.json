@@ -1,0 +1,89 @@
+{
+  "classes": [
+    {
+      "class": "c0",
+      "class_name": "Safe driving",
+      "label_id": 0,
+      "train_count": 2075,
+      "weight": 0.47513253012048196
+    },
+    {
+      "class": "c1",
+      "class_name": "Texting (right)",
+      "label_id": 1,
+      "train_count": 1183,
+      "weight": 0.8333896872358411
+    },
+    {
+      "class": "c2",
+      "class_name": "Talking phone (right)",
+      "label_id": 2,
+      "train_count": 832,
+      "weight": 1.1849759615384616
+    },
+    {
+      "class": "c3",
+      "class_name": "Texting (left)",
+      "label_id": 3,
+      "train_count": 741,
+      "weight": 1.3304993252361674
+    },
+    {
+      "class": "c4",
+      "class_name": "Talking phone (left)",
+      "label_id": 4,
+      "train_count": 901,
+      "weight": 1.0942286348501664
+    },
+    {
+      "class": "c5",
+      "class_name": "Operating radio",
+      "label_id": 5,
+      "train_count": 750,
+      "weight": 1.3145333333333333
+    },
+    {
+      "class": "c6",
+      "class_name": "Drinking",
+      "label_id": 6,
+      "train_count": 731,
+      "weight": 1.3487004103967168
+    },
+    {
+      "class": "c7",
+      "class_name": "Reaching behind",
+      "label_id": 7,
+      "train_count": 700,
+      "weight": 1.4084285714285714
+    },
+    {
+      "class": "c8",
+      "class_name": "Hair & makeup",
+      "label_id": 8,
+      "train_count": 704,
+      "weight": 1.4004261363636363
+    },
+    {
+      "class": "c9",
+      "class_name": "Talking to passenger",
+      "label_id": 9,
+      "train_count": 1242,
+      "weight": 0.7938003220611917
+    }
+  ],
+  "formula": "N_train / (num_classes * count_class)",
+  "normalization": "sample-weighted mean on train equals 1",
+  "source_split": "train",
+  "weights_by_label_id": {
+    "0": 0.47513253012048196,
+    "1": 0.8333896872358411,
+    "2": 1.1849759615384616,
+    "3": 1.3304993252361674,
+    "4": 1.0942286348501664,
+    "5": 1.3145333333333333,
+    "6": 1.3487004103967168,
+    "7": 1.4084285714285714,
+    "8": 1.4004261363636363,
+    "9": 0.7938003220611917
+  }
+}
