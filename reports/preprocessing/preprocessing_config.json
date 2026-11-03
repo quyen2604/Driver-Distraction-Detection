@@ -1,0 +1,30 @@
+{
+  "model": "efficientnet_b0",
+  "weights": "IMAGENET1K_V1",
+  "color_mode": "RGB",
+  "target_size_hw": [
+    224,
+    224
+  ],
+  "resize_strategy": "keep_aspect_ratio_then_center_pad",
+  "interpolation": "bilinear",
+  "padding_rgb": [
+    0,
+    0,
+    0
+  ],
+  "scaling": "float32_divide_by_255",
+  "tensor_layout": "CHW",
+  "mean": [
+    0.485,
+    0.456,
+    0.406
+  ],
+  "std": [
+    0.229,
+    0.224,
+    0.225
+  ],
+  "augmentation": "none",
+  "note": "Custom resize/padding; differs from official preset geometry"
+}
