@@ -1,0 +1,14 @@
+{
+  "method": "SHA-256 file bytes",
+  "hashed_files": 14478,
+  "hash_errors": [],
+  "duplicate_groups": {
+    "a81d2b77e3ec940f25de351a17c6db602ab22ab94ae16221b490a85b5679ba04": [
+      "Camera 1/train/c4/1079.jpg",
+      "Camera 1/train/c4/1080.jpg"
+    ]
+  },
+  "extra_copies": 1,
+  "action": "No images removed; keep duplicates together when splitting",
+  "limitation": "Near-duplicates and driver independence not checked"
+}

@@ -1,0 +1,57 @@
+{
+  "method": "StratifiedGroupKFold; first fold",
+  "n_splits": 5,
+  "seed": 42,
+  "group_key": "sha256",
+  "validation_ratio": 0.19992035045798487,
+  "counts": {
+    "train": 10045,
+    "val": 2510,
+    "test": 1923
+  },
+  "class_counts": {
+    "train": {
+      "c0": 2090,
+      "c1": 1213,
+      "c2": 850,
+      "c3": 751,
+      "c4": 922,
+      "c5": 773,
+      "c6": 742,
+      "c7": 725,
+      "c8": 734,
+      "c9": 1245
+    },
+    "val": {
+      "c0": 550,
+      "c1": 292,
+      "c2": 212,
+      "c3": 193,
+      "c4": 228,
+      "c5": 180,
+      "c6": 191,
+      "c7": 166,
+      "c8": 164,
+      "c9": 334
+    },
+    "test": {
+      "c0": 346,
+      "c1": 213,
+      "c2": 194,
+      "c3": 180,
+      "c4": 170,
+      "c5": 170,
+      "c6": 143,
+      "c7": 143,
+      "c8": 146,
+      "c9": 218
+    }
+  },
+  "original_test_preserved": true,
+  "sha256_overlap": 0,
+  "limitations": [
+    "Driver independence not verified",
+    "Near-duplicates not checked",
+    "Visual review skipped"
+  ]
+}

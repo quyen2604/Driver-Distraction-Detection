@@ -1,0 +1,2 @@
+filepath,filename,camera,split_original,class,label_id,width,height,mode,driver_id
+Camera 1/train/c0/1000.jpg,1000.jpg,Camera 1,train,c0,0,1920,1080,RGB,

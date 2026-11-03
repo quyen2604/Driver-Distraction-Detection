@@ -1,0 +1,78 @@
+{
+  "scope": "First 8 images from each split",
+  "batches": {
+    "train": {
+      "images_shape": [
+        8,
+        3,
+        224,
+        224
+      ],
+      "labels_shape": [
+        8
+      ],
+      "labels": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    "val": {
+      "images_shape": [
+        8,
+        3,
+        224,
+        224
+      ],
+      "labels_shape": [
+        8
+      ],
+      "labels": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    "test": {
+      "images_shape": [
+        8,
+        3,
+        224,
+        224
+      ],
+      "labels_shape": [
+        8
+      ],
+      "labels": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ]
+    }
+  },
+  "image_dtype": "torch.float32",
+  "label_dtype": "torch.int64",
+  "finite_values_check": "passed",
+  "label_range_check": "passed",
+  "validation_repeat_check": "passed for one image",
+  "limitations": [
+    "Not a full-dataset transform test",
+    "Visual review not performed",
+    "No model training or performance evaluation"
+  ]
+}
