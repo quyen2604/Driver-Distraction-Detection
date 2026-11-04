@@ -59,7 +59,7 @@ def main():  # hàm chính chứa toàn bộ quy trình train
         ds_test = datasets.ImageFolder(a.test_dir, transform=val_tf)  # Test không augment, cùng chuẩn hóa với val
         assert ds_test.classes == classes, "Thứ tự lớp ở test khác train!"  # kiểm tra khớp lớp
         test_loader = DataLoader(ds_test, batch_size=a.batch_size, num_workers=2)  # không shuffle
-    model = build_model(len(classes), dropout=a.dropout).to(device)
+    model = build_model(len(classes), dropout=a.dropout).to(device)    criterion = nn.CrossEntropyLoss()  # hàm loss chuẩn cho phân loại nhiều lớp
     optimizer = torch.optim.AdamW(model.parameters(), lr=a.lr, weight_decay=1e-4)  # bộ cập nhật trọng số
     scheduler = torch.optim.lr_scheduler.CosineAnnealingLR(optimizer, T_max=a.epochs)  # giảm dần lr theo đường cong cos
 
