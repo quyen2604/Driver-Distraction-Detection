@@ -28,6 +28,7 @@ def main():  # hàm chính chứa toàn bộ quy trình train
     p.add_argument("--lr", type=float, default=1e-4)      # fine-tune cần lr nhỏ để không phá trọng số pretrained
     p.add_argument("--val_ratio", type=float, default=0.15)  # tỉ lệ tách làm validation
     p.add_argument("--seed", type=int, default=42)        # cố định ngẫu nhiên để chạy lại ra cùng kết quả
+    p.add_argument("--dropout", type=float, default=0.3)  # tỉ lệ dropout của lớp cuối
     p.add_argument("--test_dir", default=None)  # tùy chọn: chỉ để THEO DÕI Test mỗi epoch, không dùng chọn mô hình
     a = p.parse_args()  # đọc tham số
 
@@ -58,8 +59,7 @@ def main():  # hàm chính chứa toàn bộ quy trình train
         ds_test = datasets.ImageFolder(a.test_dir, transform=val_tf)  # Test không augment, cùng chuẩn hóa với val
         assert ds_test.classes == classes, "Thứ tự lớp ở test khác train!"  # kiểm tra khớp lớp
         test_loader = DataLoader(ds_test, batch_size=a.batch_size, num_workers=2)  # không shuffle
-    model = build_model(len(classes)).to(device)  # tạo mô hình rồi chuyển lên GPU
-    criterion = nn.CrossEntropyLoss()  # hàm loss chuẩn cho phân loại nhiều lớp
+    model = build_model(len(classes), dropout=a.dropout).to(device)
     optimizer = torch.optim.AdamW(model.parameters(), lr=a.lr, weight_decay=1e-4)  # bộ cập nhật trọng số
     scheduler = torch.optim.lr_scheduler.CosineAnnealingLR(optimizer, T_max=a.epochs)  # giảm dần lr theo đường cong cos
 
