@@ -49,8 +49,11 @@ def main():  # hàm chính chứa toàn bộ quy trình train
     ds_val = datasets.ImageFolder(a.data_dir, transform=val_tf)      # cùng thư mục nhưng không augment
     perm = torch.randperm(len(ds_train), generator=torch.Generator().manual_seed(a.seed)).tolist()  # xáo trộn thứ tự theo seed
     n_val = int(len(perm) * a.val_ratio)  # số ảnh validation = 15%
+    
+    """ Train :phần dữ liệu dùng để huấn luyện và cập nhật trọng số""" 
     train_loader = DataLoader(Subset(ds_train, perm[n_val:]), batch_size=a.batch_size,
                               shuffle=True, num_workers=2)  # 85% để train; shuffle mỗi epoch
+     """ val :phần dữ liệu dùng để huấn luyện và cập nhật trọng số""" 
     val_loader = DataLoader(Subset(ds_val, perm[:n_val]), batch_size=a.batch_size, num_workers=2)  # 15% làm validation
     classes = ds_train.classes  # ["C0", ..., "C9"]
     print("Các lớp:", classes, "| train:", len(perm) - n_val, "| val:", n_val)  # in để kiểm tra
@@ -69,7 +72,8 @@ def main():  # hàm chính chứa toàn bộ quy trình train
         with torch.set_grad_enabled(train):  # chỉ tính đạo hàm khi train
             for x, y in tqdm(loader, leave=False):  # lặp từng batch
                 x, y = x.to(device), y.to(device)  # chuyển lên GPU
-                logits = model(x)  # mô hình dự đoán
+                """tính loss, lan truyền ngược và cập nhật trọng số"""
+                  # mô hình dự đoán
                 loss = criterion(logits, y)  # sai số so với nhãn đúng
                 if train:  # chỉ khi train mới cập nhật
                     optimizer.zero_grad(); loss.backward(); optimizer.step()  # xóa đạo hàm cũ, tính mới, cập nhật trọng số
@@ -79,10 +83,11 @@ def main():  # hàm chính chứa toàn bộ quy trình train
         return loss_sum / n, correct / n  # loss trung bình, độ chính xác
 
     best, history = 0.0, []  # val acc tốt nhất; lịch sử
+"""Giúp EfficientNet-B0 học đặc trưng và cập nhật trọng số. Kiểm tra chất lượng mô hình sau mỗi Epoch."""
     for ep in range(1, a.epochs + 1):  # lặp từng epoch
         tl, ta = run(train_loader, True)   # học 1 epoch
         vl, va = run(val_loader, False)    # đo validation
-        te_l, te_a = run(test_loader, False) if test_loader else (None, None)  # chỉ ĐO, không học
+        te_l, te_a = run(test_loader, False) if test_loader else (None, None)  # chỉ ĐO, so sanh moi vong
         scheduler.step()  # giảm learning rate theo lịch
         msg = f"Epoch {ep:02d}/{a.epochs} | train loss {tl:.4f} acc {ta:.4f} | val loss {vl:.4f} acc {va:.4f}"
         if test_loader:
