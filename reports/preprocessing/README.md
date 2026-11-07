@@ -6,7 +6,7 @@
 
 Giai đoạn này xây dựng metadata, kiểm tra khả năng đọc ảnh, phát hiện file trùng byte, chia dữ liệu và thử nghiệm preprocessing cho bài toán phân loại hành vi tài xế trên AUCD V2.
 
-**Deliverables:** metadata và split manifests đã lưu; phép biến đổi ảnh đã được kiểm tra trên một ảnh và các batch nhỏ. Chưa có model training hoặc kết quả accuracy/F1 trong giai đoạn này.
+**Deliverables:** metadata, split manifests và notebook có Dataset/DataLoader. Output Colab ghi nhận 12.555 mẫu train/validation đã qua kiểm tra đọc và transform, với 0 lỗi. Kết quả training và accuracy/F1 thuộc giai đoạn tiếp theo.
 
 | Evidence | Result | Scope |
 |---|---:|---|
@@ -19,6 +19,7 @@ Giai đoạn này xây dựng metadata, kiểm tra khả năng đọc ảnh, ph�
 | Transform check | Passed | Một ảnh và hàm xử lý tương ứng |
 | Batch checks | Passed | 8 ảnh đầu của mỗi split |
 | Repeatability check | Passed | Đọc một ảnh validation hai lần |
+| Dataset audit | 12,555 passed; 0 errors | Toàn bộ train và validation, theo output Colab đã lưu |
 
 Nguồn bằng chứng là code, output được lưu trong notebooks và các CSV/JSON liên kết bên dưới. Khi viết README này, đã đối chiếu lại số dòng, unique paths, SHA-256 overlap và danh sách test từ CSV local; không chạy lại ảnh gốc trên Drive hoặc toàn bộ notebook. Saved outputs document the earlier Colab run, not a new execution.
 
@@ -39,7 +40,7 @@ Original images + folder labels
 | [P1 — Image inspection](../../notebooks/P1_image_inspection.ipynb) | Hiểu quan hệ image, array, label và metadata; kiểm tra 1 ảnh rồi mở rộng 20 ảnh | Sample CSVs |
 | [P2 — Count image files](../../notebooks/P2_Count%20image%20files.ipynb) | Kiểm kê 40 nhóm camera/split/class; decode ảnh; tính SHA-256 | Metadata, counts, quality summary, duplicate report |
 | [P3 — Create a fair split](../../notebooks/P3_Create%20a%20fair%20split.ipynb) | Chia original train theo nhóm hash và phân bố lớp | Split CSVs và split report |
-| [P4–P5 — Preprocessing](../../notebooks/P4-P5_Preprocessing.ipynb) | Kiểm chứng từng phép biến đổi; gom thành hàm; tạo batch bằng `torch.stack` | Transform config và batch report |
+| [P4–P5 — Preprocessing](../../notebooks/P4_P5_Preprocessing.ipynb) | Kiểm chứng transform, kiểm tra ảnh bằng mắt, tạo Dataset/DataLoader và duyệt train/val | Transform config, batch report và output kiểm tra trong notebook |
 | [P6 — Handoff](../../notebooks/P6_Handoff.ipynb) | Ghi thứ tự chạy, kết quả và giới hạn để bàn giao | Handoff report |
 
 ## 3. P1 — Image inspection and metadata
@@ -152,7 +153,20 @@ Hàm `preprocess_image(image_path, config)` khớp kết quả xử lý từng b
 
 Các batch lấy 8 dòng đầu, không shuffle hoặc cân bằng lớp. Vì vậy đây là smoke tests về luồng dữ liệu, không phải kiểm chứng transforms trên mọi class/camera. Một ảnh validation được đọc hai lần và cho tensors bằng nhau chính xác.
 
-Test batch chỉ dùng kiểm tra kỹ thuật; không có model selection hoặc performance evaluation. Dataset/DataLoader, training shuffle, optimizer và loss chưa được triển khai trong các notebooks này.
+Test batch chỉ dùng để kiểm tra kỹ thuật ở lượt P5 ban đầu. `batch_check.json` ghi kết quả của lượt đó.
+
+### Dataset, DataLoader và kiểm tra toàn bộ train/val
+
+`DriverDataset` đọc ảnh và `label_id` từ cùng một dòng CSV, rồi gọi `preprocess_image`. Cả hai DataLoader dùng batch size 8, train xáo trộn mẫu và validation giữ thứ tự CSV. Output Colab ghi nhận shape ảnh `(8,3,224,224)` kiểu `float32` và shape nhãn `(8,)` kiểu `int64` ở cả hai tập.
+
+| Split | Số mẫu đạt | Lỗi |
+|---|---:|---:|
+| Train | 10.045 / 10.045 | 0 |
+| Validation | 2.510 / 2.510 | 0 |
+
+Cell duyệt Dataset kiểm tra khả năng đọc và transform ảnh, shape, dtype, giá trị hữu hạn, nhãn trong khoảng 0–9 và khớp CSV. Số liệu lấy từ output Colab đã lưu. Phạm vi lượt duyệt này là train và validation.
+
+Visual review theo mẫu ghi nhận điện thoại ở một ảnh `c1` rõ hơn trong ảnh gốc theo quan sát trong buổi thực hành. Filepath của đúng mẫu `c1` chưa được xác nhận trong notebook. Ở mẫu `c6` `Camera 1/train/c6/1004.jpg`, vùng sáng khiến chai nước khó thấy ngay trong ảnh gốc. Hai quan sát này dành cho phân tích lỗi sau khi có dự đoán của model.
 
 ## 8. Artifact index
 
@@ -188,11 +202,11 @@ README này là báo cáo giải thích tổng hợp; các CSV/JSON vẫn là ar
 
 | Current limitation | Implication / bước tiếp theo |
 |---|---|
-| Visual review skipped | Chưa xác nhận nội dung/nhãn; cần review trước kết luận chất lượng nhãn |
+| Visual review theo mẫu | Ghi nhận các chi tiết khó nhận diện ở `c1` và `c6`; độ đúng của nhãn trên toàn bộ dữ liệu vẫn chưa được xác nhận |
 | Driver IDs unavailable | Không tuyên bố driver-independent performance; cần metadata nguồn đáng tin cậy |
 | Near-duplicates unchecked | Frame gần giống có thể chồng split dù SHA-256 khác |
-| Limited transform coverage | Chạy thêm kiểm tra qua mọi class/camera và full dataset trước training dài |
+| Transform coverage | Đã duyệt toàn bộ train/val; bằng chứng cho test là batch check P5 |
 | Duplicate copies retained | Cùng nhóm không chồng split nhưng bản sao vẫn có thể tăng trọng số mẫu |
 | No training evidence | Chưa có accuracy, precision, recall, Macro-F1 hoặc confusion matrix |
 
-**Next engineering milestone:** xây Dataset/DataLoader từ manifests, kiểm tra image/label alignment, rồi sanity training trên một tập train nhỏ trước baseline đầy đủ. Giữ validation để chọn cấu hình; test dùng đánh giá cuối sau khi chốt lựa chọn. Khi đổi backbone, kiểm tra lại transforms theo weights mới và tiếp tục dùng cùng split manifests.
+**Next engineering milestone.** Chạy sanity training trên một nhóm nhỏ ảnh train để kiểm tra luồng ảnh → nhãn → dự đoán → loss trước baseline EfficientNet-B0. Dùng validation để chọn cấu hình và test để đánh giá cuối.
