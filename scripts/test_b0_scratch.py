@@ -19,6 +19,7 @@ sys.path.insert(0, str(ROOT))
 import torch
 import torch.nn as nn
 from torch.utils.data import DataLoader
+from sklearn.metrics import classification_report, precision_recall_fscore_support
 
 # Gọi lại code đã có, không viết lại
 from scripts.train_b0_scratch import evaluate, plot_confusion
@@ -53,6 +54,12 @@ def main():
           f"checkpoint: epoch {ckpt['epoch']}, val acc {ckpt['val_acc']:.4f}")
 
     loss, acc, trues, preds = evaluate(model, test_loader, nn.CrossEntropyLoss(), device)
+    prec, rec, f1, _ = precision_recall_fscore_support(
+    trues, preds, labels=list(range(10)), average="macro", zero_division=0)
+    print(f"\nTEST acc {acc:.4f} | precision {prec:.4f} | recall {rec:.4f} | F1 {f1:.4f}")
+    print(classification_report(
+        trues, preds, labels=list(range(10)),
+        target_names=[f"c{i}" for i in range(10)], zero_division=0, digits=4))
     print(f"\nTEST loss {loss:.4f} | TEST acc {acc:.4f}")
     print(f"So với val acc {ckpt['val_acc']:.4f}: chênh {acc - ckpt['val_acc']:+.4f}")
 
@@ -77,6 +84,7 @@ def main():
             "test_images": len(test_ds), "test_loss": loss, "test_acc": acc,
             "wrong": len(errors), "ckpt_epoch": ckpt["epoch"],
             "val_acc_at_ckpt": ckpt["val_acc"],
+            "test_precision": prec, "test_recall": rec, "test_f1": f1,
         }, f, indent=2, ensure_ascii=False)
 
     print(f"\nĐoán sai: {len(errors)}/{len(test_ds)} ảnh")
