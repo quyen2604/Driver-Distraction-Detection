@@ -160,6 +160,8 @@ def main():
 
         if val_acc > best["acc"]:
             best.update(acc=val_acc, epoch=epoch, trues=trues, preds=preds)
+            torch.save({"model": model.state_dict(), "epoch": epoch,
+                        "val_acc": val_acc}, run_dir / "best.pt")
 
     # Lưu kết quả
     with (run_dir / "history.csv").open("w", newline="", encoding="utf-8") as f:
