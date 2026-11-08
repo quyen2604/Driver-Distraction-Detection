@@ -17,7 +17,7 @@ from torch.utils.data import DataLoader
 
 # Gọi lại code đã có, không viết lại
 from src.data.dataset import DriverDataset, load_config, load_split_csv
-from src.models.deep_learning.b0_scratch import build_b0_scratch
+from src.models.deep_learning.efficientnet_b0_scratch import build_b0_scratch
 
 
 def main():
