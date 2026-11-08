@@ -1,7 +1,7 @@
 #!/usr/bin/env python
 """Train B0 nguyên thủy (random init), tối giản: không augment, không scheduler.
 
-Mỗi epoch in 4 chỉ số trên val: accuracy, precision, recall, F1 (macro).
+Mỗi epoch in loss và accuracy (train/val).
 Cuối cùng lưu: history.csv, curves.png, confusion_matrix.png.
 
   python scripts/train_b0_scratch.py --data-root /content/data --epochs 15
@@ -20,10 +20,7 @@ import matplotlib.pyplot as plt
 import numpy as np
 import torch
 import torch.nn as nn
-from sklearn.metrics import (
-    accuracy_score, classification_report, confusion_matrix,
-    precision_recall_fscore_support,
-)
+from sklearn.metrics import confusion_matrix
 from torch.utils.data import DataLoader
 
 # Gọi lại code đã có, không viết lại
@@ -36,7 +33,7 @@ CLASS_NAMES = [f"c{i}" for i in LABELS]
 
 
 def evaluate(model, loader, loss_fn, device):
-    """Trả về (4 chỉ số + loss, nhãn thật, nhãn dự đoán)."""
+    """Trả về (loss, accuracy, nhãn thật, nhãn dự đoán)."""
     model.eval()
     preds, trues, loss_sum = [], [], 0.0
     with torch.no_grad():
@@ -46,20 +43,13 @@ def evaluate(model, loader, loss_fn, device):
             loss_sum += loss_fn(logits, y).item() * len(y)
             preds += logits.argmax(1).cpu().tolist()
             trues += y.cpu().tolist()
-
-    prec, rec, f1, _ = precision_recall_fscore_support(
-        trues, preds, labels=LABELS, average="macro", zero_division=0)
-    metrics = {
-        "loss": loss_sum / len(trues),
-        "acc": accuracy_score(trues, preds),
-        "precision": prec, "recall": rec, "f1": f1,
-    }
-    return metrics, trues, preds
+    acc = sum(a == b for a, b in zip(preds, trues)) / len(trues)
+    return loss_sum / len(trues), acc, trues, preds
 
 
 def plot_curves(history, path):
     epochs = [h["epoch"] for h in history]
-    fig, axes = plt.subplots(1, 3, figsize=(16, 4.5))
+    fig, axes = plt.subplots(1, 2, figsize=(12, 4.5))
 
     axes[0].plot(epochs, [h["train_loss"] for h in history], marker="o", label="train")
     axes[0].plot(epochs, [h["val_loss"] for h in history], marker="o", label="val")
@@ -68,11 +58,6 @@ def plot_curves(history, path):
     axes[1].plot(epochs, [h["train_acc"] for h in history], marker="o", label="train")
     axes[1].plot(epochs, [h["val_acc"] for h in history], marker="o", label="val")
     axes[1].set_title("Accuracy")
-
-    for key, name in [("val_precision", "precision"),
-                      ("val_recall", "recall"), ("val_f1", "F1")]:
-        axes[2].plot(epochs, [h[key] for h in history], marker="o", label=name)
-    axes[2].set_title("Val: precision / recall / F1 (macro)")
 
     for ax in axes:
         ax.set_xlabel("Epoch")
@@ -89,7 +74,7 @@ def plot_confusion(trues, preds, path, title):
 
     fig, axes = plt.subplots(1, 2, figsize=(15, 6.5))
     for ax, data, sub, fmt in [(axes[0], cm, "Số lượng ảnh", "d"),
-                               (axes[1], cm_norm, "Tỉ lệ theo hàng (recall)", ".2f")]:
+                               (axes[1], cm_norm, "Tỉ lệ theo hàng", ".2f")]:
         im = ax.imshow(data, cmap="Blues")
         ax.set_title(f"{title}\n{sub}")
         ax.set_xlabel("Dự đoán")
@@ -144,7 +129,7 @@ def main():
     print(f"device={device} | train={len(train_ds)} val={len(val_ds)}")
 
     history = []
-    best = {"f1": -1.0, "epoch": 0, "trues": None, "preds": None}
+    best = {"acc": -1.0, "epoch": 0, "trues": None, "preds": None}
 
     for epoch in range(1, args.epochs + 1):
         model.train()
@@ -159,24 +144,22 @@ def main():
             loss_sum += loss.item() * len(y)
             correct += (logits.argmax(1) == y).sum().item()
 
-        val, trues, preds = evaluate(model, val_loader, loss_fn, device)
+        val_loss, val_acc, trues, preds = evaluate(model, val_loader, loss_fn, device)
         row = {
             "epoch": epoch,
             "train_loss": loss_sum / len(train_ds),
             "train_acc": correct / len(train_ds),
-            "val_loss": val["loss"], "val_acc": val["acc"],
-            "val_precision": val["precision"],
-            "val_recall": val["recall"], "val_f1": val["f1"],
+            "val_loss": val_loss,
+            "val_acc": val_acc,
         }
         history.append(row)
 
-        print(f"epoch {epoch:2d}/{args.epochs} | train loss {row['train_loss']:.4f} "
-              f"acc {row['train_acc']:.4f} | val loss {row['val_loss']:.4f} "
-              f"acc {val['acc']:.4f} P {val['precision']:.4f} "
-              f"R {val['recall']:.4f} F1 {val['f1']:.4f}")
+        print(f"epoch {epoch:2d}/{args.epochs} | "
+              f"train loss {row['train_loss']:.4f} acc {row['train_acc']:.4f} | "
+              f"val loss {val_loss:.4f} acc {val_acc:.4f}")
 
-        if val["f1"] > best["f1"]:
-            best.update(f1=val["f1"], epoch=epoch, trues=trues, preds=preds)
+        if val_acc > best["acc"]:
+            best.update(acc=val_acc, epoch=epoch, trues=trues, preds=preds)
 
     # Lưu kết quả
     with (run_dir / "history.csv").open("w", newline="", encoding="utf-8") as f:
@@ -187,14 +170,11 @@ def main():
     plot_curves(history, run_dir / "curves.png")
     cm = plot_confusion(
         best["trues"], best["preds"], run_dir / "confusion_matrix.png",
-        f"Ma trận nhầm lẫn (val, epoch {best['epoch']} tốt nhất theo F1)")
+        f"Ma trận nhầm lẫn (val, epoch {best['epoch']} có accuracy cao nhất)")
 
-    print(f"\nEpoch tốt nhất: {best['epoch']} (val macro-F1 {best['f1']:.4f})")
+    print(f"\nEpoch tốt nhất: {best['epoch']} (val acc {best['acc']:.4f})")
     print("Ma trận nhầm lẫn (hàng = thật, cột = dự đoán):")
     print(cm)
-    print("\n" + classification_report(
-        best["trues"], best["preds"], labels=LABELS,
-        target_names=CLASS_NAMES, zero_division=0, digits=4))
     print("Đã lưu vào:", run_dir)
 
 
