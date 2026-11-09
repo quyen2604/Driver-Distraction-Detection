@@ -101,7 +101,7 @@ def main():
     p.add_argument("--out-dir", default=str(ROOT / "runs"),
                    help="Nên trỏ về Drive để không mất khi Colab ngắt")
     p.add_argument("--epochs", type=int, default=10)
-    p.add_argument("--batch-size", type=int, default=32)
+    p.add_argument("--batch-size", type=int, default=8)
     p.add_argument("--lr", type=float, default=1e-3)
     p.add_argument("--seed", type=int, default=42)
     p.add_argument("--num-workers", type=int, default=2)
@@ -120,7 +120,7 @@ def main():
 
     train_loader = DataLoader(train_ds, batch_size=args.batch_size,
                               shuffle=True, num_workers=args.num_workers)
-    val_loader = DataLoader(val_ds, batch_size=args.batch_size * 2,
+    val_loader = DataLoader(val_ds, batch_size=args.batch_size,
                             shuffle=False, num_workers=args.num_workers)
 
     model = build_b0_scratch().to(device)
