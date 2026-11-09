@@ -101,7 +101,7 @@ def main():
     p.add_argument("--out-dir", default=str(ROOT / "runs"),
                    help="Nên trỏ về Drive để không mất khi Colab ngắt")
     p.add_argument("--epochs", type=int, default=10)
-    p.add_argument("--batch-size", type=int, default=8)
+    p.add_argument("--batch-size", type=int, default=32)
     p.add_argument("--lr", type=float, default=1e-3)
     p.add_argument("--seed", type=int, default=42)
     p.add_argument("--num-workers", type=int, default=2)
