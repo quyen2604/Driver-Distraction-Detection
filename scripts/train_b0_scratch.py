@@ -31,7 +31,7 @@ NUM_CLASSES = 10
 LABELS = list(range(NUM_CLASSES))
 CLASS_NAMES = [f"c{i}" for i in LABELS]
 
-
+# danh gia validation va test
 def evaluate(model, loader, loss_fn, device):
     """Trả về (loss, accuracy, nhãn thật, nhãn dự đoán)."""
     model.eval()
@@ -46,7 +46,7 @@ def evaluate(model, loader, loss_fn, device):
     acc = sum(a == b for a, b in zip(preds, trues)) / len(trues)
     return loss_sum / len(trues), acc, trues, preds
 
-
+#ve bieu do loss va accuracy
 def plot_curves(history, path):
     epochs = [h["epoch"] for h in history]
     fig, axes = plt.subplots(1, 2, figsize=(12, 4.5))
@@ -67,7 +67,7 @@ def plot_curves(history, path):
     fig.savefig(path, dpi=150)
     plt.close(fig)
 
-
+#ve ma tran nham lan
 def plot_confusion(trues, preds, path, title):
     cm = confusion_matrix(trues, preds, labels=LABELS)
     cm_norm = cm / np.maximum(cm.sum(axis=1, keepdims=True), 1)
@@ -101,7 +101,7 @@ def main():
     p.add_argument("--out-dir", default=str(ROOT / "runs"),
                    help="Nên trỏ về Drive để không mất khi Colab ngắt")
     p.add_argument("--epochs", type=int, default=10)
-    p.add_argument("--batch-size", type=int, default=32)
+    p.add_argument("--batch-size", type=int, default=32)#8 16 
     p.add_argument("--lr", type=float, default=1e-3)
     p.add_argument("--seed", type=int, default=42)
     p.add_argument("--num-workers", type=int, default=2)
@@ -125,7 +125,7 @@ def main():
 
     model = build_b0_scratch().to(device)
     loss_fn = nn.CrossEntropyLoss()
-    opt = torch.optim.AdamW(model.parameters(), lr=args.lr, weight_decay=1e-4)
+    opt = torch.optim.AdamW(model.parameters(), lr=args.lr, weight_decay=1e-3)
     print(f"device={device} | train={len(train_ds)} val={len(val_ds)}")
 
     history = []

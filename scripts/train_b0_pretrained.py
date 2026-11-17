@@ -34,7 +34,7 @@ def main():
     p.add_argument("--out-dir", default=str(ROOT / "runs"),
                    help="Nên trỏ về Drive để không mất khi Colab ngắt")
     p.add_argument("--epochs", type=int, default=10)
-    p.add_argument("--batch-size", type=int, default=16)
+    p.add_argument("--batch-size", type=int, default=16)#8 
     p.add_argument("--lr", type=float, default=1e-4,
                    help="Nhỏ hơn scratch để không phá trọng số ImageNet")
     p.add_argument("--seed", type=int, default=42)
