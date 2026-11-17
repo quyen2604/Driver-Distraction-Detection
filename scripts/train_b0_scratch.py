@@ -115,8 +115,8 @@ def main():
 
     split_dir = Path(args.split_dir)
     config = load_config(split_dir / "preprocessing_config.json")
-    train_ds = DriverDataset(load_split_csv(split_dir / "train.csv"), args.data_root, config)
-    val_ds = DriverDataset(load_split_csv(split_dir / "val.csv"), args.data_root, config)
+    train_ds = DriverDataset(load_split_csv(split_dir / "train_v2.csv"), args.data_root, config)
+    val_ds = DriverDataset(load_split_csv(split_dir / "val_v2.csv"), args.data_root, config)
 
     train_loader = DataLoader(train_ds, batch_size=args.batch_size,
                               shuffle=True, num_workers=args.num_workers)
@@ -170,14 +170,12 @@ def main():
         writer.writerows(history)
 
     plot_curves(history, run_dir / "curves.png")
-    cm = plot_confusion(
+    plot_confusion(
         best["trues"], best["preds"], run_dir / "confusion_matrix.png",
         f"Ma trận nhầm lẫn (val, epoch {best['epoch']} có accuracy cao nhất)")
 
     print(f"\nEpoch tốt nhất: {best['epoch']} (val acc {best['acc']:.4f})")
-    print("Ma trận nhầm lẫn (hàng = thật, cột = dự đoán):")
-    print(cm)
-    print("Đã lưu vào:", run_dir)
+
 
 
 if __name__ == "__main__":
