@@ -34,10 +34,10 @@ def main():
     p.add_argument("--out-dir", default=str(ROOT / "runs"),
                    help="Nên trỏ về Drive để không mất khi Colab ngắt")
     p.add_argument("--epochs", type=int, default=10)
-    p.add_argument("--batch-size", type=int, default=16)#8 
+    p.add_argument("--batch-size", type=int, default=32)#8 
     p.add_argument("--lr", type=float, default=1e-4,
                    help="Nhỏ hơn scratch để không phá trọng số ImageNet")
-    p.add_argument("--seed", type=int, default=42)
+    p.add_argument("--seed", type=int, default=43)
     p.add_argument("--num-workers", type=int, default=2)
     args = p.parse_args()
 
@@ -49,8 +49,8 @@ def main():
 
     split_dir = Path(args.split_dir)
     config = load_config(split_dir / "preprocessing_config.json")
-    train_ds = DriverDataset(load_split_csv(split_dir / "train.csv"), args.data_root, config)
-    val_ds = DriverDataset(load_split_csv(split_dir / "val.csv"), args.data_root, config)
+    train_ds = DriverDataset(load_split_csv(split_dir / "train_v2.csv"), args.data_root, config)
+    val_ds = DriverDataset(load_split_csv(split_dir / "val_v2.csv"), args.data_root, config)
 
     train_loader = DataLoader(train_ds, batch_size=args.batch_size,
                               shuffle=True, num_workers=args.num_workers)
@@ -110,14 +110,12 @@ def main():
         writer.writerows(history)
 
     plot_curves(history, run_dir / "curves.png")
-    cm = plot_confusion(
+    plot_confusion(
         best["trues"], best["preds"], run_dir / "confusion_matrix.png",
         f"Ma trận nhầm lẫn (val, epoch {best['epoch']} có accuracy cao nhất)")
 
     print(f"\nEpoch tốt nhất: {best['epoch']} (val acc {best['acc']:.4f})")
-    print("Ma trận nhầm lẫn (hàng = thật, cột = dự đoán):")
-    print(cm)
-    print("Đã lưu vào:", run_dir)
+    
 
 
 if __name__ == "__main__":
