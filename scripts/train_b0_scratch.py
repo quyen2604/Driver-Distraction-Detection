@@ -103,7 +103,7 @@ def main():
     p.add_argument("--epochs", type=int, default=10)
     p.add_argument("--batch-size", type=int, default=32)#8 16 
     p.add_argument("--lr", type=float, default=1e-3)
-    p.add_argument("--seed", type=int, default=42)
+    p.add_argument("--seed", type=int, default=43)
     p.add_argument("--num-workers", type=int, default=2)
     args = p.parse_args()
 
