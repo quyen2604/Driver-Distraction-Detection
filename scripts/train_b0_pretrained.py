@@ -37,7 +37,7 @@ def main():
     p.add_argument("--batch-size", type=int, default=32)#8 
     p.add_argument("--lr", type=float, default=1e-4,
                    help="Nhỏ hơn scratch để không phá trọng số ImageNet")
-    p.add_argument("--seed", type=int, default=43)
+    p.add_argument("--seed", type=int, default=44)
     p.add_argument("--num-workers", type=int, default=2)
     args = p.parse_args()
 
