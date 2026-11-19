@@ -34,6 +34,7 @@ def main():
     p.add_argument("--split-dir", default=str(ROOT / "reports" / "preprocessing"))
     p.add_argument("--out-dir", default=str(ROOT / "runs"),
                    help="Nên trỏ về Drive để không mất khi Colab ngắt")
+    p.add_argument("--run-name", default="pretrained", help="Tên thư mục kết quả")
     p.add_argument("--epochs", type=int, default=10)
     p.add_argument("--batch-size", type=int, default=32)#16 32  
     p.add_argument("--lr", type=float, default=1e-4,
