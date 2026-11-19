@@ -46,7 +46,7 @@ def main():
     torch.manual_seed(args.seed)
     device = torch.device("cuda" if torch.cuda.is_available() else "cpu")
 
-    run_dir = Path(args.out_dir) / f"b0_pretrained_seed{args.seed}"
+    run_dir = Path(args.out_dir) / f"b0_pretrained_seed{args.run_name}"
     run_dir.mkdir(parents=True, exist_ok=True)
     #Khối 3: Chuẩn bị dữ liệu (Dataset & DataLoader)
     split_dir = Path(args.split_dir)
