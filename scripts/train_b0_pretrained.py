@@ -46,13 +46,13 @@ def main():
     torch.manual_seed(args.seed)
     device = torch.device("cuda" if torch.cuda.is_available() else "cpu")
 
-    run_dir = Path(args.out_dir) / f"b0_pretrained_seed{args.run_name}"
+    run_dir = Path(args.out_dir) / f"b0_{args.run_name}"
     run_dir.mkdir(parents=True, exist_ok=True)
     #Khối 3: Chuẩn bị dữ liệu (Dataset & DataLoader)
     split_dir = Path(args.split_dir)
     config = load_config(split_dir / "preprocessing_config.json")
-    train_ds = DriverDataset(load_split_csv(split_dir / "train_v2.csv"), args.data_root, config)
-    val_ds = DriverDataset(load_split_csv(split_dir / "val_v2.csv"), args.data_root, config)
+    train_ds = DriverDataset(load_split_csv(split_dir / "train.csv"), args.data_root, config)
+    val_ds = DriverDataset(load_split_csv(split_dir / "val.csv"), args.data_root, config)
 
     train_loader = DataLoader(train_ds, batch_size=args.batch_size,
                               shuffle=True, num_workers=args.num_workers)
