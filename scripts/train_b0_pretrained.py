@@ -65,13 +65,13 @@ def main():
     config = load_config(split_dir / "preprocessing_config.json")
 
     train_ds = DriverDataset(
-        load_split_csv(split_dir / "train.csv"),
+        load_split_csv(split_dir / "v30_train.csv"),
         args.data_root,
         config
     )
 
     val_ds = DriverDataset(
-        load_split_csv(split_dir / "val.csv"),
+        load_split_csv(split_dir / "v30_val.csv"),
         args.data_root,
         config
     )
