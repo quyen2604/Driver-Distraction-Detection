@@ -38,14 +38,14 @@ def main():
 
     p.add_argument("--data-root", required=True)
     p.add_argument("--split-dir", default=str(ROOT / "reports" / "preprocessing"))
-    p.add_argument("--out-dir", default=str(ROOT / "runs"),
+    p.add_argument("--out-dir", default=str(ROOT / "results"),
                    help="Nên trỏ về Drive để không mất khi Colab ngắt")
     p.add_argument("--run-name", default="pretrained", help="Tên thư mục kết quả")
     p.add_argument("--epochs", type=int, default=10)
     p.add_argument("--batch-size", type=int, default=32)
     p.add_argument("--lr", type=float, default=1e-4,
                    help="Nhỏ hơn scratch để không phá trọng số ImageNet")
-    p.add_argument("--seed", type=int, default=43)
+    p.add_argument("--seed", type=int, default=42)
     p.add_argument("--num-workers", type=int, default=2)
 
     args = p.parse_args()
@@ -65,13 +65,13 @@ def main():
     config = load_config(split_dir / "preprocessing_config.json")
 
     train_ds = DriverDataset(
-        load_split_csv(split_dir / "train.csv"),
+        load_split_csv(split_dir / "v30_train.csv"),
         args.data_root,
         config
     )
 
     val_ds = DriverDataset(
-        load_split_csv(split_dir / "val.csv"),
+        load_split_csv(split_dir / "v30_val.csv"),
         args.data_root,
         config
     )
@@ -250,11 +250,6 @@ def main():
     print("\n========== KẾT QUẢ THỜI GIAN ==========")
 
     print(f"Tổng thời gian: {total_time:.2f} phút")
-
-    print(f"Tổng thời gian: {total_time / 60:.2f} giờ")
-
-    print(f"Thời gian trung bình mỗi Epoch: "
-          f"{total_time / args.epochs:.2f} phút")
 
     print(f"\nĐã lưu kết quả tại: {run_dir}")
 
