@@ -215,26 +215,26 @@ def main():
 
    
 
-print("\n========== KẾT QUẢ ĐÁNH GIÁ TEST ==========")
+    print("\n========== KẾT QUẢ ĐÁNH GIÁ TEST ==========")
 
-print(f"Checkpoint Epoch : {ckpt['epoch']}")
-print(f"Test Images      : {len(test_ds)}")
-print(f"Test Accuracy    : {acc * 100:.2f}%")
-print(f"Test Loss        : {loss:.4f}")
-print(f"Precision        : {prec:.4f}")
-print(f"Recall           : {rec:.4f}")
-print(f"F1-score         : {f1:.4f}")
+    print(f"Checkpoint Epoch : {ckpt['epoch']}")
+    print(f"Test Images      : {len(test_ds)}")
+    print(f"Test Accuracy    : {acc * 100:.2f}%")
+    print(f"Test Loss        : {loss:.4f}")
+    print(f"Precision        : {prec:.4f}")
+    print(f"Recall           : {rec:.4f}")
+    print(f"F1-score         : {f1:.4f}")
 
-correct = len(test_ds) - len(errors)
+    correct = len(test_ds) - len(errors)
 
-print(f"\nDự đoán đúng: {correct}/{len(test_ds)} ảnh")
-print(f"Dự đoán sai : {len(errors)}/{len(test_ds)} ảnh")
+    print(f"\nDự đoán đúng: {correct}/{len(test_ds)} ảnh")
+    print(f"Dự đoán sai : {len(errors)}/{len(test_ds)} ảnh")
 
-print("\n========== THỜI GIAN ==========")
-print(f"Thời gian TEST : {test_time:.2f} phút")
+    print("\n========== THỜI GIAN ==========")
+    print(f"Thời gian TEST : {test_time:.2f} phút")
 
 
-print("\nĐã lưu kết quả tại:", out_dir)
+    print("\nĐã lưu kết quả tại:", out_dir)
 
 
 if __name__ == "__main__":
