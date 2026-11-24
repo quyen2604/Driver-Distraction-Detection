@@ -165,9 +165,8 @@ def main():
         f"Ma trận nhầm lẫn (TEST, checkpoint epoch {ckpt['epoch']})"
     )
 
-    print("\n========== CONFUSION MATRIX ==========")
-    print("Hàng = nhãn thật | Cột = nhãn dự đoán")
-    print(cm)
+    print("\nĐã lưu Confusion Matrix:")
+    print(out_dir / "confusion_matrix_test.png")
 
 
     # 6.2. Liệt kê các ảnh dự đoán sai
@@ -214,27 +213,28 @@ def main():
         )
 
 
-    # 6.4. In kết quả thời gian
-    total_time = (time.time() - start_time) / 60
+   
 
-    print("\n========== KẾT QUẢ CUỐI CÙNG ==========")
+print("\n========== KẾT QUẢ ĐÁNH GIÁ TEST ==========")
 
-    print(f"Checkpoint Epoch : {ckpt['epoch']}")
-    print(f"Best Val Acc     : {ckpt['val_acc']:.4f}")
-    print(f"Test Accuracy    : {acc:.4f}")
-    print(f"Test Loss        : {loss:.4f}")
-    print(f"Precision        : {prec:.4f}")
-    print(f"Recall           : {rec:.4f}")
-    print(f"F1-score         : {f1:.4f}")
+print(f"Checkpoint Epoch : {ckpt['epoch']}")
+print(f"Test Images      : {len(test_ds)}")
+print(f"Test Accuracy    : {acc * 100:.2f}%")
+print(f"Test Loss        : {loss:.4f}")
+print(f"Precision        : {prec:.4f}")
+print(f"Recall           : {rec:.4f}")
+print(f"F1-score         : {f1:.4f}")
 
-    print(f"\nĐoán sai: {len(errors)}/{len(test_ds)} ảnh")
+correct = len(test_ds) - len(errors)
 
-    print("\n========== THỜI GIAN ==========")
+print(f"\nDự đoán đúng: {correct}/{len(test_ds)} ảnh")
+print(f"Dự đoán sai : {len(errors)}/{len(test_ds)} ảnh")
 
-    print(f"Thời gian đánh giá TEST: {test_time:.2f} phút")
-    print(f"Tổng thời gian chương trình: {total_time:.2f} phút")
+print("\n========== THỜI GIAN ==========")
+print(f"Thời gian TEST : {test_time:.2f} phút")
 
-    print("\nĐã lưu kết quả tại:", out_dir)
+
+print("\nĐã lưu kết quả tại:", out_dir)
 
 
 if __name__ == "__main__":
