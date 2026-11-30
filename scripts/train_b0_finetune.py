@@ -109,7 +109,7 @@ def main():
     p.add_argument("--split-dir", default=str(ROOT / "reports" / "preprocessing"))
     p.add_argument("--out-dir", default=str(ROOT / "results"),
                    help="Nên trỏ về Drive để không mất khi Colab ngắt")
-    p.add_argument("--mode", choices=["head", "partial", "full"], default="partial",#cho phép chọn chế độ fine-tune
+    p.add_argument("--mode", choices=["head", "partial", "full"], default="head",#cho phép chọn chế độ fine-tune
                    help="head: chỉ train lớp cuối | partial: N khối cuối + lớp cuối | full: toàn bộ")
     p.add_argument("--unfreeze-blocks", type=int, default=3,
                    help="Chỉ dùng khi mode=partial: số khối cuối của thân được mở")
@@ -141,8 +141,8 @@ def main():
     split_dir = Path(args.split_dir)
     config = load_config(split_dir / "preprocessing_config.json")
 
-    train_ds = DriverDataset(load_split_csv(split_dir / "v30_train.csv"), args.data_root, config)
-    val_ds = DriverDataset(load_split_csv(split_dir / "v30_val.csv"), args.data_root, config)
+    train_ds = DriverDataset(load_split_csv(split_dir / "train.csv"), args.data_root, config)
+    val_ds = DriverDataset(load_split_csv(split_dir / "val.csv"), args.data_root, config)
 
     train_loader = DataLoader(train_ds, batch_size=args.batch_size, shuffle=True,
                               num_workers=args.num_workers)
