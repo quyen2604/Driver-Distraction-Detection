@@ -141,8 +141,8 @@ def main():
     split_dir = Path(args.split_dir)
     config = load_config(split_dir / "preprocessing_config.json")
 
-    train_ds = DriverDataset(load_split_csv(split_dir / "train.csv"), args.data_root, config)
-    val_ds = DriverDataset(load_split_csv(split_dir / "val.csv"), args.data_root, config)
+    train_ds = DriverDataset(load_split_csv(split_dir / "v30_train.csv"), args.data_root, config)
+    val_ds = DriverDataset(load_split_csv(split_dir / "v30_val.csv"), args.data_root, config)
 
     train_loader = DataLoader(train_ds, batch_size=args.batch_size, shuffle=True,
                               num_workers=args.num_workers)
