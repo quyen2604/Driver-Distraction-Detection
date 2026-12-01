@@ -84,9 +84,6 @@ def main():
 
     # KHỐI 4. KHỞI TẠO MÔ HÌNH VÀ NẠP CHECKPOINT TỐT NHẤT
 
-    # Bắt đầu tính thời gian
-    start_time = time.time()
-
     ckpt = torch.load(ckpt_path, map_location=device)
 
     # Không tải lại ImageNet vì best.pt đã chứa trọng số mô hình
@@ -94,15 +91,16 @@ def main():
 
     model.load_state_dict(ckpt["model"])
 
-    print(f"device={device} | test={len(test_ds)}")
+    print(f"Device: {device} | Test images: {len(test_ds)}")
     print(f"Checkpoint: epoch {ckpt['epoch']} | "
-          f"val acc {ckpt['val_acc']:.4f}")
+          f"Val Accuracy: {ckpt['val_acc']:.4f}")
 
 
     # KHỐI 5. ĐÁNH GIÁ MÔ HÌNH TRÊN TẬP TEST
 
     model.eval()
 
+    # Bắt đầu tính thời gian TEST
     if device.type == "cuda":
         torch.cuda.synchronize()
 
@@ -129,14 +127,6 @@ def main():
         zero_division=0
     )
 
-    print("\n========== KẾT QUẢ ĐÁNH GIÁ TEST ==========")
-
-    print(f"Test Loss     : {loss:.4f}")
-    print(f"Test Accuracy : {acc:.4f} ({acc * 100:.2f}%)")
-    print(f"Precision     : {prec:.4f}")
-    print(f"Recall        : {rec:.4f}")
-    print(f"F1-score      : {f1:.4f}")
-
     # Báo cáo chi tiết từng lớp
     print("\n========== CLASSIFICATION REPORT ==========")
 
@@ -150,7 +140,9 @@ def main():
     ))
 
     # So sánh Validation và Test
-    print(f"\nVal Accuracy  : {ckpt['val_acc']:.4f}")
+    print("\n========== SO SÁNH VALIDATION VÀ TEST ==========")
+
+    print(f"Val Accuracy  : {ckpt['val_acc']:.4f}")
     print(f"Test Accuracy : {acc:.4f}")
     print(f"Chênh lệch    : {acc - ckpt['val_acc']:+.4f}")
 
@@ -158,7 +150,7 @@ def main():
     # KHỐI 6. XUẤT BÁO CÁO VÀ LƯU KẾT QUẢ
 
     # 6.1. Vẽ ma trận nhầm lẫn
-    cm = plot_confusion(
+    plot_confusion(
         trues,
         preds,
         out_dir / "confusion_matrix_test.png",
@@ -213,9 +205,10 @@ def main():
         )
 
 
-   
+    # 6.4. In kết quả tổng hợp
+    correct = len(test_ds) - len(errors)
 
-    print("\n========== KẾT QUẢ ĐÁNH GIÁ TEST ==========")
+    print("\n========== KẾT QUẢ TỔNG HỢP TEST ==========")
 
     print(f"Checkpoint Epoch : {ckpt['epoch']}")
     print(f"Test Images      : {len(test_ds)}")
@@ -225,14 +218,11 @@ def main():
     print(f"Recall           : {rec:.4f}")
     print(f"F1-score         : {f1:.4f}")
 
-    correct = len(test_ds) - len(errors)
-
     print(f"\nDự đoán đúng: {correct}/{len(test_ds)} ảnh")
     print(f"Dự đoán sai : {len(errors)}/{len(test_ds)} ảnh")
 
     print("\n========== THỜI GIAN ==========")
     print(f"Thời gian TEST : {test_time:.2f} phút")
-
 
     print("\nĐã lưu kết quả tại:", out_dir)
 
