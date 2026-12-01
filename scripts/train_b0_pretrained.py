@@ -102,7 +102,7 @@ def main():
 
     opt = torch.optim.AdamW(
         [p for p in model.parameters() if p.requires_grad],
-        lr= 1e -4,
+        lr= args.lr,
         weight_decay=1e-4
     )
 
