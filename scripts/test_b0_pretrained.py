@@ -48,7 +48,7 @@ def main():
     p.add_argument("--ckpt", required=True,
                    help="Đường dẫn tới best.pt")
     p.add_argument("--split-dir", default=str(ROOT / "reports" / "preprocessing"))
-    p.add_argument("--batch-size", type=int, default=64)
+    p.add_argument("--batch-size", type=int, default=32)
     p.add_argument("--num-workers", type=int, default=2)
 
     args = p.parse_args()
