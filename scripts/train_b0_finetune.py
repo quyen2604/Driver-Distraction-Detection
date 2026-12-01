@@ -109,15 +109,15 @@ def main():
     p.add_argument("--split-dir", default=str(ROOT / "reports" / "preprocessing"))
     p.add_argument("--out-dir", default=str(ROOT / "results"),
                    help="Nên trỏ về Drive để không mất khi Colab ngắt")
-    p.add_argument("--mode", choices=["head", "partial", "full"], default="head",#cho phép chọn chế độ fine-tune
+    p.add_argument("--mode", choices=["head", "partial", "full"], default="partial",#cho phép chọn chế độ fine-tune
                    help="head: chỉ train lớp cuối | partial: N khối cuối + lớp cuối | full: toàn bộ")
     p.add_argument("--unfreeze-blocks", type=int, default=3,
                    help="Chỉ dùng khi mode=partial: số khối cuối của thân được mở")
     p.add_argument("--run-name", default=None,
                    help="Mặc định tự đặt theo mode, ví dụ finetune_partial3")
-    p.add_argument("--epochs", type=int, default=10)
+    p.add_argument("--epochs", type=int, default=20)
     p.add_argument("--batch-size", type=int, default=32)
-    p.add_argument("--lr-head", type=float, default=1e-3,
+    p.add_argument("--lr-head", type=float, default=1e-4,
                    help="lr cho lớp cuối (mới khởi tạo nên được phép lớn)")
     p.add_argument("--lr-backbone", type=float, default=1e-4,
                    help="lr cho phần thân được mở (nhỏ để không phá trọng số ImageNet)")
