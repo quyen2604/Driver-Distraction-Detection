@@ -41,7 +41,7 @@ def main():
     p.add_argument("--out-dir", default=str(ROOT / "results"),
                    help="Nên trỏ về Drive để không mất khi Colab ngắt")
     p.add_argument("--run-name", default="pretrained", help="Tên thư mục kết quả")
-    p.add_argument("--epochs", type=int, default=10)
+    p.add_argument("--epochs", type=int, default=20)
     p.add_argument("--batch-size", type=int, default=32)
     p.add_argument("--lr", type=float, default=1e-4,
                    help="Nhỏ hơn scratch để không phá trọng số ImageNet")
@@ -65,13 +65,13 @@ def main():
     config = load_config(split_dir / "preprocessing_config.json")
 
     train_ds = DriverDataset(
-        load_split_csv(split_dir / "train_v2.csv"),
+        load_split_csv(split_dir / "v30_train.csv"),
         args.data_root,
         config
     )
 
     val_ds = DriverDataset(
-        load_split_csv(split_dir / "val_v2.csv"),
+        load_split_csv(split_dir / "v30_val.csv"),
         args.data_root,
         config
     )
@@ -102,7 +102,7 @@ def main():
 
     opt = torch.optim.AdamW(
         [p for p in model.parameters() if p.requires_grad],
-        lr=args.lr,
+        lr= 1e -4,
         weight_decay=1e-4
     )
 
