@@ -37,10 +37,10 @@ Original images + folder labels
 
 | Notebook | Purpose / công việc chính | Main outputs |
 |---|---|---|
-| [P1 — Image inspection](../../notebooks/P1_image_inspection.ipynb) | Hiểu quan hệ image, array, label và metadata; kiểm tra 1 ảnh rồi mở rộng 20 ảnh | Sample CSVs |
-| [P2 — Count image files](../../notebooks/P2_Count%20image%20files.ipynb) | Kiểm kê 40 nhóm camera/split/class; decode ảnh; tính SHA-256 | Metadata, counts, quality summary, duplicate report |
+| [P1 — Image inspection](../../notebooks/01_P1_image_inspection.ipynb) | Hiểu quan hệ image, array, label và metadata; kiểm tra 1 ảnh rồi mở rộng 20 ảnh | Sample CSVs |
+| [P2 — Count image files](../../notebooks/02_P2_count_images.ipynb) | Kiểm kê 40 nhóm camera/split/class; decode ảnh; tính SHA-256 | Metadata, counts, quality summary, duplicate report |
 | [P3 — Create a fair split](../../notebooks/P3_Create%20a%20fair%20split.ipynb) | Chia original train theo nhóm hash và phân bố lớp | Split CSVs và split report |
-| [P4–P5 — Preprocessing](../../notebooks/P4_P5_Preprocessing.ipynb) | Kiểm chứng transform, kiểm tra ảnh bằng mắt, tạo Dataset/DataLoader và duyệt train/val | Transform config, batch report và output kiểm tra trong notebook |
+| [P4–P5 — Preprocessing](../../notebooks/05_P4_P5_preprocessing.ipynb) | Kiểm chứng transform, kiểm tra ảnh bằng mắt, tạo Dataset/DataLoader và duyệt train/val | Transform config, batch report và output kiểm tra trong notebook |
 | [P6 — Handoff](../../notebooks/P6_Handoff.ipynb) | Ghi thứ tự chạy, kết quả và giới hạn để bàn giao | Handoff report |
 
 ## 3. P1 — Image inspection and metadata
