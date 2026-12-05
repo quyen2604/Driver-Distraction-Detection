@@ -1,0 +1,12 @@
+{
+  "test_images": 1923,
+  "test_loss": 1.2231738086455615,
+  "test_acc": 0.6833073322932918,
+  "wrong": 609,
+  "ckpt_epoch": 20,
+  "val_acc_at_ckpt": 0.7712808273667462,
+  "test_precision": 0.7121668357328816,
+  "test_recall": 0.696854583213954,
+  "test_f1": 0.6843394363033777,
+  "test_time_minutes": 0.5080673535664876
+}

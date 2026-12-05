@@ -1,0 +1,37 @@
+{
+  "model": "DecisionTreeClassifier(criterion='gini', max_depth=20, random_state=42)",
+  "features": "EfficientNet-B0 frozen, G1 1280 chiều; train 10041 / val 2514 / test 1923",
+  "baseline_majority_class": {
+    "val_acc": 0.21,
+    "val_f1": 0.0347,
+    "test_acc": 0.1799,
+    "test_f1": 0.0305
+  },
+  "val": {
+    "acc": 0.2307,
+    "precision": 0.2095,
+    "recall": 0.2015,
+    "f1": 0.203,
+    "f1_3_seeds": "0.201 +- 0.013",
+    "train_acc": 0.9578
+  },
+  "test": {
+    "acc": 0.168,
+    "precision": 0.163,
+    "recall": 0.158,
+    "f1": 0.159
+  },
+  "test_recall_per_class": {
+    "c0": 0.2803,
+    "c1": 0.1643,
+    "c2": 0.1495,
+    "c3": 0.0056,
+    "c4": 0.1882,
+    "c5": 0.1118,
+    "c6": 0.2657,
+    "c7": 0.1608,
+    "c8": 0.0753,
+    "c9": 0.1789
+  },
+  "note": "Test gốc từng được xem một lần với DT trên G1 (notebook T5) trước lần đánh giá này."
+}

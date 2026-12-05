@@ -1,0 +1,4 @@
+model,val_acc,val_f1,test_acc,test_f1,gap_f1
+Baseline,0.210,0.035,0.180,0.030,0.004
+Decision Tree,0.231,0.203,0.168,0.159,0.044
+Random Forest,0.379,0.337,0.351,0.347,-0.011

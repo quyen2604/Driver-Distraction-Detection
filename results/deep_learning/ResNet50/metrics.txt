@@ -1,0 +1,4 @@
+"Accuracy: 0.7800
+Precision: 0.8022
+Recall: 0.7924
+F1-score: 0.7879"
