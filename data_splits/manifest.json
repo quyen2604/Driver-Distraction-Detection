@@ -1,0 +1,27 @@
+{
+  "plan": "docs/data_splitting_v3_plan.md",
+  "rule": "mỗi ô (camera, lớp) sắp xếp theo (số file, filepath); 5 khối liên tiếp biên f*n//5; V3.0 = khối 5",
+  "seed": 42,
+  "n_folds": 5,
+  "source": "metadata_with_hash.csv (split_original=='train')",
+  "counts": {
+    "v30_train": 10041,
+    "v30_val": 2514,
+    "fold_sizes": {
+      "1": 2507,
+      "2": 2512,
+      "3": 2510,
+      "4": 2512,
+      "5": 2514
+    }
+  },
+  "file_sha256": {
+    "v30_train.csv": "dad8bf7b74e4b60d211d7a20f1f296cb0bcdaa126dcbf4180884bff554e1edcb",
+    "v30_val.csv": "a0ccd88c834ad87f8a5371871eab61b9bcc798f3300e57fa4cdb3e547e6eae2e",
+    "v31_folds.csv": "a82a3fb43778159bc4651ada14dab8d0117d55d475cc4b44ced70b0575439327"
+  },
+  "python": "3.13.18",
+  "limitations": [
+    "số file là proxy thứ tự/người; chưa có driver_id"
+  ]
+}

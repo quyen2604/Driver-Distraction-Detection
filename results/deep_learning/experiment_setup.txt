@@ -1,0 +1,1 @@
+dataset v3, epcho 20, seed  42, lr 1e - 4, work 2, batch train 32, batch test 32, weight_decay 1e -4,  t4

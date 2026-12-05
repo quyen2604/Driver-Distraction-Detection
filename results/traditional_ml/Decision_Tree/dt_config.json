@@ -1,0 +1,11 @@
+{
+  "criterion": "gini",
+  "max_depth": 20,
+  "min_samples_leaf": 1,
+  "random_state": 42,
+  "val_macro_f1_3_seeds": "0.201 +- 0.013",
+  "baseline_val_macro_f1": 0.0347,
+  "chon_theo": "val Macro F1; depth 20 vs 34 chua phan biet duoc nen chon don gian hon",
+  "chua_thu": "criterion khac gini",
+  "ghi_luc": "2026-11-28T13:39:53.439668"
+}

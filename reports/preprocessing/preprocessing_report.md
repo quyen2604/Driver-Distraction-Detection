@@ -7,7 +7,7 @@
 4. P3: load metadata_with_hash.csv and create grouped splits.
 5. P4/P5: load preprocessing_config.json, define preprocess_image,
    then run batch checks and the train/validation Dataset audit in
-   [P4_P5_Preprocessing.ipynb](../../notebooks/P4_P5_Preprocessing.ipynb).
+   [05_P4_P5_preprocessing.ipynb](../../notebooks/05_P4_P5_preprocessing.ipynb).
 
 ## Verified results
 - 14,478 images readable; all RGB.

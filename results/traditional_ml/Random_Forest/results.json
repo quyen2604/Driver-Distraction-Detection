@@ -1,0 +1,36 @@
+{
+  "model": "RandomForestClassifier(n_estimators=400, max_features='sqrt', min_samples_leaf=1, random_state=42)",
+  "features": "EfficientNet-B0 frozen, G1 1280 chiều; train 10041 / val 2514 / test 1923",
+  "baseline_majority_class": {
+    "val_acc": 0.21,
+    "val_f1": 0.0347,
+    "test_acc": 0.1799,
+    "test_f1": 0.0305
+  },
+  "val": {
+    "acc": 0.3791,
+    "precision": 0.5233,
+    "recall": 0.3238,
+    "f1": 0.3365,
+    "train_acc": 1.0
+  },
+  "test": {
+    "acc": 0.351,
+    "precision": 0.4861,
+    "recall": 0.3328,
+    "f1": 0.3473
+  },
+  "test_recall_per_class": {
+    "c0": 0.58,
+    "c1": 0.35,
+    "c2": 0.14,
+    "c3": 0.06,
+    "c4": 0.17,
+    "c5": 0.35,
+    "c6": 0.27,
+    "c7": 0.62,
+    "c8": 0.35,
+    "c9": 0.44
+  },
+  "note": "min_samples_leaf=10 cho val F1 cao hơn (0.350 +- 0.004) nhưng cấu hình đã khoá là 1."
+}
